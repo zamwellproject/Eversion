@@ -22,9 +22,9 @@ export default function HomePage() {
         <a className="header-action" href="/login">
           Member access <ArrowUpRight size={15} />
         </a>
-        <button className="mobile-menu" aria-label="Menu">
+        <a className="mobile-menu" href="#manifesto" aria-label="Lompat ke manifesto">
           <Menu size={22} />
-        </button>
+        </a>
       </header>
 
       <section className="hero" id="identity">
@@ -71,7 +71,14 @@ export default function HomePage() {
         <div className="hero-foot"><span>BUILT BY MANY. HELD BY ONE.</span><span>SCROLL TO EXPLORE ↓</span></div>
       </section>
 
-      <section className="manifesto section-pad" id="manifesto">
+      <motion.section
+        className="manifesto section-pad"
+        id="manifesto"
+        initial={reduceMotion ? false : { opacity: 0, y: 26 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.18 }}
+        transition={{ duration: 0.85, ease }}
+      >
         <div className="section-kicker"><span>01 / THE PRINCIPLE</span><span>OUR MANIFESTO</span></div>
         <div className="manifesto-grid">
           <h2>Strong at<br />the <em>core.</em><br />Unbound<br />by the <em>edge.</em></h2>
@@ -82,9 +89,16 @@ export default function HomePage() {
             <span className="manifesto-sign">INTUS SOLIDI, FORIS INVICTI — EVERSION</span>
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="community section-pad" id="community">
+      <motion.section
+        className="community section-pad"
+        id="community"
+        initial={reduceMotion ? false : { opacity: 0, y: 26 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.18 }}
+        transition={{ duration: 0.85, ease }}
+      >
         <div className="section-kicker"><span>02 / THE COLLECTIVE</span><span>MORE THAN A CLASS</span></div>
         <div className="community-row">
           <div>
@@ -97,7 +111,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="community-stamp"><span>EVERSION</span><span>EST. TOGETHER</span><span>∞</span></div>
-      </section>
+      </motion.section>
 
       <footer className="site-footer">
         <a className="footer-brand" href="/">EVERSION<span>.</span></a>
