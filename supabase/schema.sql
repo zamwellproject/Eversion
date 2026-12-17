@@ -57,7 +57,7 @@ $$;
 
 revoke all on function public.is_active_member() from public;
 revoke all on function public.is_admin() from public;
-grant execute on function public.is_active_member() to authenticated;
+grant execute on function public.is_active_member() to anon, authenticated;
 grant execute on function public.is_admin() to authenticated;
 
 alter table public.profiles enable row level security;
@@ -98,7 +98,7 @@ grant insert, update, delete on public.media_assets to authenticated;
 drop policy if exists "public media metadata" on public.media_assets;
 create policy "public media metadata"
 on public.media_assets for select
-using (visibility = 'public');
+using (visibility = 'public' and bucket_id = 'eversion-public');
 
 drop policy if exists "member media metadata" on public.media_assets;
 create policy "member media metadata"
@@ -118,14 +118,14 @@ insert into storage.buckets (id, name, public)
 values
   ('eversion-public', 'eversion-public', true),
   ('eversion-private', 'eversion-private', false),
-  ('eversion-avatars', 'eversion-avatars', true)
+  ('eversion-avatars', 'eversion-avatars', false)
 on conflict (id) do nothing;
 
 -- Public assets are intentionally public. Do not place internal photos/videos here.
 drop policy if exists "public bucket read" on storage.objects;
 create policy "public bucket read"
 on storage.objects for select
-using (bucket_id in ('eversion-public', 'eversion-avatars'));
+using (bucket_id = 'eversion-public');
 
 -- Signed-in members may read the private bucket only while their membership is active.
 drop policy if exists "active members read private bucket" on storage.objects;
@@ -138,6 +138,18 @@ using (
 );
 
 -- A member can upload/update only their own avatar under <auth.uid>/...
+drop policy if exists "members read avatars" on storage.objects;
+create policy "members read avatars"
+on storage.objects for select
+to authenticated
+using (
+  bucket_id = 'eversion-avatars'
+  and (
+    (storage.foldername(name))[1] = (select auth.uid())::text
+    or (select public.is_active_member())
+  )
+);
+
 drop policy if exists "members upload own avatar" on storage.objects;
 create policy "members upload own avatar"
 on storage.objects for insert
