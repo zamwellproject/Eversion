@@ -142,3 +142,10 @@ button { font: inherit; }
   .dashboard-content { padding: 10vh 7vw; }
   .dashboard-label { display: none; }
 }
+
+.admin-list { margin-top: 58px; max-width: 760px; border-top: 1px solid rgba(36,0,70,.2); }
+.admin-member { padding: 18px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 1px solid rgba(36,0,70,.12); }
+.admin-member div { display: grid; gap: 6px; }
+.admin-member strong { color: var(--purple-950); font-size: 14px; font-weight: 600; }
+.admin-member span, .admin-member small { color: var(--muted); font-size: 10px; letter-spacing: .04em; }
+@media (max-width: 700px) { .admin-member { align-items: flex-start; } }
